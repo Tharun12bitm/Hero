@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SEVA Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div class="container">
+    <div class="dashboard">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1>🏥 SEVA Care Dashboard</h1>
+        <button onclick="logout()" style="
+          background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+          padding: 10px 20px;
+          font-size: 14px;
+          width: auto;
+        ">🚪 Logout</button>
+      </div>
+
+      <div style="background: #f0f4ff; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+        <h2 style="color: #667eea; margin-bottom: 15px;">🔍 Symptom Analysis</h2>
+        <textarea id="symptom" placeholder="Describe your symptoms... (e.g., 'chest pain', 'fever', 'headache')"></textarea>
+        <button onclick="analyzeSymptom()" style="margin-top: 10px;">Analyze Symptoms</button>
+      </div>
+
+      <div id="doctor"></div>
+      <div id="food"></div>
+
+      <button class="sos" onclick="sendSOS()">🚨 SOS Emergency Alert</button>
+    </div>
+  </div>
+
+  <script>
+    // Check if user is logged in
+    if (!localStorage.getItem('token')) {
+      alert('Please login first');
+      window.location.href = 'login.html';
+    }
+
+    function logout() {
+      localStorage.removeItem('token');
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/sos.js"></script>
+</body>
+</html>
